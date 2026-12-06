@@ -1,0 +1,6 @@
+# Production branch placeholder. The live app is served from the free "main" branch deploy
+# (https://main--<site>.netlify.app) to stay within the Netlify Free plan's credits.
+# This build stops on purpose; failed builds use no credits.
+[build]
+  command = "echo 'LeadFinder is served from the main branch deploy' && exit 1"
+  publish = "."
