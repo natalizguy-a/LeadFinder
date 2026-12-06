@@ -94,7 +94,7 @@ await t("Agents API: regular user → 403", async () => {
 });
 await t("Agents API: super admin gets a streamed answer", async () => {
   const res = await agents(req("/api/agents", { agent: "security-engineer", messages: msgs }, "good"));
-  const lines = (await res.text()).trim().split("\n").map((l) => JSON.parse(l));
+  const lines = (await res.text()).trim().split("\n").map((l) => JSON.parse(l)).filter((e) => e.type !== "start");
   assert.equal(lines[0].text, "ok");
   assert.equal(lines.at(-1).type, "done");
 });

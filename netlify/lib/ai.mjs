@@ -10,7 +10,7 @@ const CLAUDE_MODELS = {
   sonnet: process.env.MODEL_SONNET || "claude-sonnet-5-5",
   haiku: process.env.MODEL_HAIKU || "claude-haiku-5-5",
 };
-const GEMINI_MODELS = (process.env.GEMINI_MODEL || "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-flash-latest").split(",").map((s) => s.trim());
+const GEMINI_MODELS = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-flash-latest").split(",").map((s) => s.trim());
 const GEMINI_MODEL = GEMINI_MODELS[0];
 
 export function provider() {
@@ -100,6 +100,7 @@ export async function* generate({ agent, messages, extraSystem = "", maxTokens =
   }
   // Try each Gemini model in order; fall back if a model is unavailable or over its free quota.
   let res, lastErr;
+  const t0 = Date.now();
   for (const model of GEMINI_MODELS) {
     res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
       method: "POST",
@@ -107,9 +108,15 @@ export async function* generate({ agent, messages, extraSystem = "", maxTokens =
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemText(agent, extraSystem) }] },
         contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-        generationConfig: { maxOutputTokens: maxTokens * 2 },
+        generationConfig: {
+          maxOutputTokens: maxTokens * 2,
+          // Keep "thinking" short so answers start within Netlify's function time limit.
+          ...(model.startsWith("gemini-3") ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+        },
       }),
+      signal: AbortSignal.timeout(22000),
     });
+    console.log(`gemini ${model} -> ${res.status} in ${Date.now() - t0}ms`);
     if (res.ok) break;
     lastErr = await apiError(res);
     if (![400, 404, 429, 500, 503].includes(res.status)) break;
@@ -130,11 +137,13 @@ export function streamResponse(opts) {
   const body = new ReadableStream({
     async start(c) {
       const send = (o) => c.enqueue(enc.encode(JSON.stringify(o) + "\n"));
+      send({ type: "start" }); // open the stream right away
       try {
         for await (const t of generate(opts)) send({ type: "text", text: t });
         send({ type: "done", model: modelLabel(opts.agent) });
       } catch (e) {
-        send({ type: "error", message: e.message || String(e) });
+        console.log("AI error:", e?.name, e?.message);
+        send({ type: "error", message: e?.name === "TimeoutError" ? "The AI took too long to answer. Please try again." : (e.message || String(e)) });
       } finally { c.close(); }
     },
   });
