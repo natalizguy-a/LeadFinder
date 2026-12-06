@@ -1,5 +1,9 @@
 # Final project submission (Natali Zalesin Guy, ISM 6427C, Dr. Ernesto Lee)
 
+## What the app does
+Scoutly finds and scores new clients for a marketing agency. You pick a Greater Boston neighborhood (Kendall Square, Seaport, Back Bay and others) and a client tier: Tier 1 tech companies and startups, Tier 2 local businesses around the tech hubs, Tier 3 corporate offices. Scoutly pulls real businesses from OpenStreetMap, gives each one a lead score from 0 to 100 with the reasons (for example "no website" or "has phone and email"), and tells the agency who to contact first. The owner can save leads to a pipeline, export them and draft a first outreach message with AI.
+
+## Links
 - **Live app:** https://main--leadfinder-signalnorth.netlify.app (Scoutly; project name LeadFinder)
 - **Code and agent team:** https://github.com/natalizguy-a/LeadFinder
 - **Agent team:** 27 software agents in `.claude/agents/` (orchestrator Moses, meta agent Bezalel), 19 skills, a knowledge folder per agent, brains in `docs/agent-brains.md`.
