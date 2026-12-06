@@ -16,9 +16,13 @@ Question to Moses (orchestrator) on the Agents page: "Which agents built the lea
 ![Step 10](screenshots/step10-moses-answer.jpg)
 
 ## Step 15: a change proposed by an agent and approved
-Hannah (content designer) proposed a sentence for the How it works page; the owner reviewed the diff and approved it. The GitHub token for the one-click commit is not set yet in Netlify, so the approved change was committed by hand (commit "Approved change from Hannah").
+On the Agents page, Hannah (content designer) proposed a change to the How it works page. The owner reviewed the diff and clicked **Approve and commit**; the app committed it to GitHub on the `agent-changes` branch ("Committed 1 file(s) to agent-changes"), and Netlify built a free preview.
 
-![Step 15](screenshots/step15-hannah-proposal.jpg)
+![Step 15: approved and committed](screenshots/step15-approved-commit.jpg)
+
+An earlier proposal by Hannah (before the GitHub token was set):
+
+![Step 15: earlier proposal](screenshots/step15-hannah-proposal.jpg)
 
 ## The app
 ![Landing page](screenshots/landing-page.jpg)
