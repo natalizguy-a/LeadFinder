@@ -1,37 +1,35 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pipeline · LeadFinder</title><meta name="theme-color" content="#0b1220">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pipeline · Scoutly</title><meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="30" height="30"> LeadFinder</a>
-<nav><a href="/">Find leads</a><a href="/pipeline.html" aria-current="page">Pipeline</a><a href="/how-it-works.html">How it works</a><a href="/agents.html">Agents</a></nav></header>
-<main class="wrap">
-  <h1>Your pipeline</h1>
-  <div id="auth" class="card"></div>
-  <div id="pipe" class="card" style="margin-top:14px;padding:8px 14px"></div>
+<main>
+  <div class="apphead"><div class="wrap"><h1>Your pipeline</h1><p>Saved leads, from first contact to signed client. Owner only.</p></div></div>
+  <div class="wrap"><div id="pipe" class="card panel tablewrap"></div></div>
+  <div style="height:40px"></div>
 </main>
 <script type="module">
-import { mountAuth, supabase, currentUser } from "/auth.js";
+import { supabase } from "/auth.js";
+import { shell, esc } from "/shell.js";
 const STAGES = ["new","contacted","meeting","proposal","won","lost"];
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load() {
   const box = document.getElementById("pipe");
-  if (!(await currentUser())) { box.innerHTML = `<p>Sign in to see the leads you saved.</p>`; return; }
   const { data, error } = await supabase.from("leads").select("*").order("score", { ascending: false });
   if (error) { box.textContent = error.message; return; }
-  if (!data.length) { box.innerHTML = `<p>No saved leads yet. <a href="/">Find leads</a> and tap “Save lead”.</p>`; return; }
-  const counts = STAGES.map((s) => `${s}: ${data.filter((d) => d.status === s).length}`).join(" · ");
-  box.innerHTML = `<p class="count" role="status">${data.length} leads · ${counts}</p>
+  if (!data.length) { box.innerHTML = `<p style="padding:10px">No saved leads yet. <a href="/app.html">Find leads</a> and tap “Save to pipeline”.</p>`; return; }
+  const counts = STAGES.map((s) => `<span class="pill">${s} ${data.filter((d) => d.status === s).length}</span>`).join(" ");
+  box.innerHTML = `<p class="count" style="margin:4px 6px 12px">${data.length} leads &nbsp; ${counts}</p>
   <table class="pipe"><thead><tr><th>Score</th><th>Name</th><th>Tier</th><th>Stage</th><th></th></tr></thead><tbody>
-  ${data.map((d) => `<tr><td>${d.score ?? ""}</td><td>${esc(d.name)}<br><small>${esc(d.phone || d.website || "")}</small></td><td>${d.tier}</td>
-  <td><label class="sr">Stage<select data-id="${d.id}">${STAGES.map((s) => `<option ${s === d.status ? "selected" : ""}>${s}</option>`).join("")}</select></label></td>
+  ${data.map((d) => `<tr><td><div class="ring ${d.score >= 75 ? "hot" : d.score >= 50 ? "warm" : "cold"}" style="--v:${d.score ?? 0}"><b>${d.score ?? ""}</b></div></td><td><b>${esc(d.name)}</b><br><small class="state">${esc(d.phone || d.website || d.address || "")}</small></td><td>${d.tier}</td>
+  <td><label class="sr" for="s${d.id}">Stage</label><select id="s${d.id}" data-id="${d.id}">${STAGES.map((s) => `<option ${s === d.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
   <td><button class="ghost" data-del="${d.id}">Remove</button></td></tr>`).join("")}</tbody></table>`;
   box.querySelectorAll("select").forEach((s) => s.onchange = async () => { await supabase.from("leads").update({ status: s.value }).eq("id", s.dataset.id); load(); });
   box.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => { await supabase.from("leads").delete().eq("id", b.dataset.del); load(); });
 }
-mountAuth(document.getElementById("auth"), load);
-load();
+if (await shell({ active: "/pipeline.html", requireAuth: true, ownerOnly: true })) load();
 </script>
 </body></html>

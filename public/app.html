@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find leads · Scoutly</title><meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main>
+  <div class="apphead"><div class="wrap"><h1>Find leads</h1><p>Pick a neighborhood and a client tier. Scoutly ranks real businesses by how much they need marketing help.</p></div></div>
+  <div class="wrap">
+    <form id="search" class="card panel">
+      <div class="searchbar">
+        <label>Area <select id="area"></select></label>
+        <label>Client tier <select id="tier"></select></label>
+        <button id="go">Find leads</button>
+      </div>
+      <div class="tools">
+        <label class="grow">Filter <input id="filter" type="search" placeholder="Name or category"></label>
+        <label>Heat <select id="heat"><option value="">All</option><option>Hot</option><option>Warm</option><option>Cold</option></select></label>
+        <button type="button" class="ghost" id="export" hidden>⬇ Export CSV</button>
+      </div>
+    </form>
+    <div class="statusline"><p id="count" class="count" role="status" aria-live="polite"></p><span id="mode"></span></div>
+    <p id="state" class="state" role="status" aria-live="polite"></p>
+    <ol id="results" class="results"></ol>
+  </div>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>

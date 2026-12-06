@@ -1,6 +1,6 @@
 // Commits approved files to GitHub with a fine-grained token (this repo only, Contents read/write).
 export const ALLOWED = [/^public\/[\w./-]+$/, /^knowledge\/[\w./-]+$/];
-export const BLOCKED = [/^public\/config\.js$/, /^public\/auth\.js$/];
+export const BLOCKED = [/^public\/config\.js$/, /^public\/auth\.js$/, /^public\/shell\.js$/];
 export function okPath(p) {
   return typeof p === "string" && p.length < 200 && !p.includes("..") && !p.includes("//") &&
     ALLOWED.some((r) => r.test(p)) && !BLOCKED.some((r) => r.test(p));

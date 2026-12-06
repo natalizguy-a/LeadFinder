@@ -1,5 +1,9 @@
 import { AREAS, TIERS, buildQuery, rank } from "./leads.js";
 import { OVERPASS_ENDPOINTS } from "./config.js";
+import { shell, session, esc, toast } from "./shell.js";
+
+if (!(await shell({ active: "/app.html", requireAuth: true }))) throw new Error("redirecting to sign in");
+const owner = session.isOwner;
 
 const $ = (s) => document.querySelector(s);
 const areaSel = $("#area"), tierSel = $("#tier"), list = $("#results"), count = $("#count"), state = $("#state");
@@ -35,7 +39,6 @@ async function overpass(query) {
   throw lastErr;
 }
 
-function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
 function render(leads, note = "") {
   current = leads;
@@ -43,13 +46,14 @@ function render(leads, note = "") {
   const heat = $("#heat").value;
   const shown = leads.filter((l) => (!filter || l.name.toLowerCase().includes(filter) || l.category.includes(filter)) && (!heat || l.heat === heat));
   count.textContent = `${shown.length} leads${note ? " · " + note : ""}`;
+  $("#export").hidden = !owner || !shown.length;
   if (!shown.length) {
     list.innerHTML = `<li class="empty">No leads match. Try another area, tier or filter.</li>`;
     return;
   }
   list.innerHTML = shown.map((l, i) => `
-    <li class="lead">
-      <div class="score ${l.heat.toLowerCase()}" aria-label="Lead score ${l.score}, ${l.heat}"><b>${l.score}</b><span>${l.heat}</span></div>
+    <li class="card lead">
+      <div><div class="ring lg ${l.heat.toLowerCase()}" style="--v:${l.score}" aria-label="Lead score ${l.score} of 100"><b>${l.score}</b></div><div style="text-align:center;margin-top:6px"><span class="tag ${l.heat.toLowerCase()}">${l.heat}</span></div></div>
       <div class="info">
         <h3>${esc(l.name)}</h3>
         <p class="meta">${esc(l.category)} · ${esc(AREAS[l.area].label)}${l.address ? " · " + esc(l.address) : ""}</p>
@@ -60,10 +64,10 @@ function render(leads, note = "") {
           ${l.lat ? `<a href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=18/${l.lat}/${l.lon}" target="_blank" rel="noopener">Map</a>` : ""}
         </p>
         <details><summary>Why this score</summary><ul>${l.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></details>
-        <div class="actions">
-          <button type="button" data-draft="${i}">Draft first message</button>
-          <button type="button" class="ghost" data-save="${i}">Save lead</button>
-        </div>
+        ${owner ? `<div class="actions">
+          <button type="button" data-draft="${i}">✨ Draft first message</button>
+          <button type="button" class="ghost" data-save="${i}">＋ Save to pipeline</button>
+        </div>` : ""}
         <div class="draft" id="draft-${i}" aria-live="polite"></div>
       </div>
     </li>`).join("");
@@ -102,7 +106,7 @@ async function authHeader() {
 async function draft(lead, i) {
   const box = document.getElementById(`draft-${i}`);
   const h = await authHeader();
-  if (!h) { box.innerHTML = `<p>Sign in on the <a href="/agents.html">Account</a> page to draft messages with Rachel, our outreach agent.</p>`; return; }
+  if (!h) { box.textContent = "Sign in again to draft messages."; return; }
   box.textContent = "Rachel is writing…";
   const res = await fetch("/api/outreach", { method: "POST", headers: { "content-type": "application/json", ...h }, body: JSON.stringify({ lead }) });
   if (!res.ok) { box.textContent = (await res.json().catch(() => ({}))).error || "Could not draft right now."; return; }
@@ -130,9 +134,21 @@ async function save(lead, btn) {
   btn.textContent = error ? "Could not save" : "Saved ✓";
 }
 
+function exportCsv() {
+  if (!owner) return;
+  const cols = ["score", "heat", "name", "category", "area", "address", "website", "phone", "email"];
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [cols.join(","), ...current.map((l) => cols.map((c) => q(c === "area" ? AREAS[l.area]?.label : l[c])).join(","))];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
+  a.download = `scoutly-${areaSel.value}-tier${tierSel.value}.csv`; a.click();
+  toast("CSV downloaded");
+}
+$("#export").onclick = exportCsv;
+$("#mode").innerHTML = owner ? `<span class="pill" style="background:#fdf2f8;color:#be185d">Owner · full access</span>` : `<span class="pill viewonly">👁 View only · copying and downloads are off</span>`;
+
 $("#search").onsubmit = (e) => { e.preventDefault(); search(); };
 $("#filter").oninput = () => render(current);
 $("#heat").onchange = () => render(current);
 search();
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

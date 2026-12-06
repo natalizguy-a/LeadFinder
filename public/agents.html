@@ -1,32 +1,37 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agents · LeadFinder</title><meta name="theme-color" content="#0b1220">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agents · Scoutly</title><meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="30" height="30"> LeadFinder</a>
-<nav><a href="/">Find leads</a><a href="/pipeline.html">Pipeline</a><a href="/how-it-works.html">How it works</a><a href="/agents.html" aria-current="page">Agents</a></nav></header>
-<main class="wrap">
-  <h1>Agent Console</h1>
-  <p class="state">The AI software team that built LeadFinder. Sign in as the super admin to chat with an agent, review the change it proposes, and approve it.</p>
-  <div id="auth" class="card"></div>
-  <div id="gate" class="card notice" hidden></div>
-  <section id="console" class="console" hidden>
-    <div class="card agentlist" id="agentlist" role="list"></div>
-    <div class="card chatpane">
-      <div id="who"></div>
-      <div class="msgs" id="msgs" aria-live="polite"></div>
-      <div id="proposal"></div>
-      <form id="ask" class="row">
-        <label class="grow" style="flex:1">Message <textarea id="q" rows="2" placeholder="Ask a question, or describe a change to the app"></textarea></label>
-        <div class="row" style="flex-direction:column;align-items:stretch">
-          <button name="mode" value="chat">Ask</button>
-          <button name="mode" value="propose" class="ghost">Propose a change</button>
-        </div>
-      </form>
-    </div>
-  </section>
+<main>
+  <div class="apphead"><div class="wrap"><h1>Agent Console</h1><p>Talk to the AI software team that built Scoutly, review the change an agent proposes, and approve it. Owner only.</p></div></div>
+  <div class="wrap">
+    <div id="auth" class="card panel" hidden></div>
+    <div id="gate" class="card notice" hidden></div>
+    <section id="console" class="console" hidden>
+      <div class="card agentlist" id="agentlist" role="list"></div>
+      <div class="card chatpane">
+        <div id="who"></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div id="proposal"></div>
+        <form id="ask" class="row" style="align-items:end">
+          <label style="flex:3">Message <textarea id="q" rows="2" placeholder="Ask a question, or describe a change to the app"></textarea></label>
+          <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+            <button name="mode" value="chat">Ask</button>
+            <button name="mode" value="propose" class="ghost">Propose a change</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+  <div style="height:40px"></div>
 </main>
-<script type="module" src="/agents.js"></script>
+<script type="module">
+import { shell } from "/shell.js";
+if (await shell({ active: "/agents.html", requireAuth: true, ownerOnly: true })) await import("/agents.js");
+</script>
 </body></html>

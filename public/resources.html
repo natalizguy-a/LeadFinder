@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resources · LeadFinder</title><meta name="theme-color" content="#0b1220">
-<link rel="icon" href="/icons/icon.svg"><link rel="stylesheet" href="/styles.css"></head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resources · Scoutly</title><meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="30" height="30"> LeadFinder</a>
-<nav><a href="/">Find leads</a><a href="/pipeline.html">Pipeline</a><a href="/how-it-works.html">How it works</a><a href="/agents.html">Agents</a></nav></header>
-<main class="wrap"><h1>Resources</h1><div class="card notice">
+<main>
+  <div class="apphead"><div class="wrap"><h1>Resources</h1><p>Every link this project relies on.</p></div></div>
+  <div class="wrap" style="padding-bottom:50px"><div class="card notice panel">
 <h2>This project</h2><ul>
 <li><a href="https://github.com/natalizguy-a/LeadFinder">GitHub repository (agents, skills, knowledge, research, code)</a></li>
 <li><a href="https://claude.ai/artifact/LfL5jrYCVci8WDbLwCWhWX">Step-by-step guide: Build Any App With Your Own AI Agent Team</a></li>
@@ -19,4 +22,7 @@
 <li><a href="https://docs.github.com/en/rest/repos/contents">GitHub REST: repository contents</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps">MDN Progressive Web Apps</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></li>
 <li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a> · <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a></li></ul>
-</div></main></body></html>
+</div></div>
+</main>
+<script type="module">import { shell } from "/shell.js"; shell({ active: "" });</script>
+</body></html>

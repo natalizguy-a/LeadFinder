@@ -46,7 +46,8 @@ export function cleanMessages(messages) {
   return out;
 }
 
-function systemText(agent, extra = "") {
+function systemText(agent, extra = "", system) {
+  if (system) return system;
   return `${RESEARCH}\n\n---\n\n${AGENTS[agent].system}${extra}`;
 }
 
@@ -76,7 +77,7 @@ async function apiError(res) {
 }
 
 // Yields text chunks for one agent answer.
-export async function* generate({ agent, messages, extraSystem = "", maxTokens = 1800 }) {
+export async function* generate({ agent, messages, extraSystem = "", maxTokens = 1800, system }) {
   if (provider() === "claude") {
     const tier = AGENTS[agent]?.model || "sonnet";
     const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -84,11 +85,16 @@ export async function* generate({ agent, messages, extraSystem = "", maxTokens =
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: CLAUDE_MODELS[tier], max_tokens: maxTokens, stream: true,
-        system: [{ type: "text", text: systemText(agent, extraSystem), cache_control: { type: "ephemeral" } }],
+        system: [{ type: "text", text: systemText(agent, extraSystem, system), cache_control: { type: "ephemeral" } }],
         messages,
       }),
     });
-    if (!res.ok) throw new Error(await apiError(res));
+    if (!res.ok) {
+      const err = await apiError(res);
+      // Free fallback: a rejected or unfunded Claude key falls back to Gemini when its key is set.
+      if (!process.env.GEMINI_API_KEY) throw new Error(err);
+      console.log(`claude -> ${res.status}; falling back to Gemini`);
+    } else {
     for await (const d of sse(res)) {
       try {
         const ev = JSON.parse(d);
@@ -97,6 +103,7 @@ export async function* generate({ agent, messages, extraSystem = "", maxTokens =
       } catch (e) { if (e.message !== "Unexpected end of JSON input" && !(e instanceof SyntaxError)) throw e; }
     }
     return;
+    }
   }
   // Try each Gemini model in order; fall back if a model is unavailable or over its free quota.
   let res, lastErr;
@@ -106,7 +113,7 @@ export async function* generate({ agent, messages, extraSystem = "", maxTokens =
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemText(agent, extraSystem) }] },
+        systemInstruction: { parts: [{ text: systemText(agent, extraSystem, system) }] },
         contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
         generationConfig: {
           maxOutputTokens: maxTokens * 2,

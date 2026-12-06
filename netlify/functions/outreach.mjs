@@ -5,7 +5,7 @@ import { requireUser } from "../lib/auth.mjs";
 const TIERS = { 1: "Tier 1 tech company / startup", 2: "Tier 2 local business", 3: "Tier 3 corporate office" };
 
 export default async (req) => {
-  const { error: e1 } = await requireUser(req);
+  const { error: e1 } = await requireUser(req, { role: "super_admin" });
   if (e1) return e1;
   const { body, error } = await readJson(req);
   if (error) return error;

@@ -1,4 +1,4 @@
-import { mountAuth, myRole, accessToken } from "/auth.js";
+import { myRole, accessToken } from "/auth.js";
 
 const $ = (s) => document.querySelector(s);
 let team = [], selected = "orchestrator", history = {};
@@ -108,7 +108,7 @@ async function refresh() {
   if (!role) { gate.hidden = true; con.hidden = true; return; }
   if (role !== "super_admin") {
     gate.hidden = false; con.hidden = true;
-    gate.innerHTML = `<b>No access.</b> Your account is a regular user. Only the super admin can talk to the agents or approve changes. (Owner: run <code>supabase/manual/promote-super-admin.sql</code> once.)`;
+    gate.innerHTML = `<b>No access.</b> Your account is a regular user. Only the super admin can talk to the agents or approve changes. `;
     return;
   }
   gate.hidden = true; con.hidden = false;
@@ -122,5 +122,4 @@ $("#ask").onsubmit = (e) => {
   $("#q").value = "";
   ask(q, e.submitter?.value || "chat");
 };
-mountAuth($("#auth"), refresh);
 refresh();

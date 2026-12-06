@@ -3,43 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>LeadFinder · Find marketing clients</title>
-  <meta name="description" content="Find and score marketing clients in Greater Boston: tech startups, local businesses and corporate offices.">
-  <meta name="theme-color" content="#0b1220">
+  <title>Scoutly · Find your next marketing clients</title>
+  <meta name="description" content="Scoutly finds real businesses in Greater Boston, scores how much they need marketing help, and tells you who to call first.">
+  <meta name="theme-color" content="#0b1020">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="LeadFinder">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="30" height="30"> LeadFinder</a>
-    <nav><a href="/" aria-current="page">Find leads</a><a href="/pipeline.html">Pipeline</a><a href="/how-it-works.html">How it works</a><a href="/agents.html">Agents</a></nav>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <h1>Find your next marketing clients</h1>
-      <p>Pick a neighborhood and a client tier. LeadFinder ranks real businesses from OpenStreetMap by how much they need marketing help, and drafts the first message.</p>
-    </section>
-    <form id="search" class="card searchbar">
-      <label>Area <select id="area"></select></label>
-      <label>Client tier <select id="tier"></select></label>
-      <button id="go">Find leads</button>
-    </form>
-    <div class="tools">
-      <label class="grow">Filter <input id="filter" type="search" placeholder="Name or category"></label>
-      <label>Heat <select id="heat"><option value="">All</option><option>Hot</option><option>Warm</option><option>Cold</option></select></label>
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow"><i></i> Live data from OpenStreetMap · Greater Boston</span>
+        <h1>Stop hunting.<br><span class="gradtext">Start closing.</span></h1>
+        <p class="lede">Scoutly finds real businesses around Boston's tech hubs, scores how much each one needs marketing help, and shows you exactly who to call first and why.</p>
+        <div class="cta">
+          <a class="btn hot" href="/app.html">Find leads now →</a>
+          <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" href="#how">See how it works</a>
+        </div>
+        <div class="trust"><div><b>7</b>neighborhoods</div><div><b>3</b>client tiers</div><div><b>0–100</b>lead score</div><div><b>16</b>AI agents built it</div></div>
+      </div>
+      <div class="preview" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="mini"><div class="ring hot" style="--v:92"><b>92</b></div><div><b>Northwind Robotics</b><span>Tier 1 · Kendall Square · hiring</span></div><span class="tag hot">Hot</span></div>
+        <div class="mini"><div class="ring hot" style="--v:81"><b>81</b></div><div><b>Harbor Yoga Studio</b><span>Tier 2 · Seaport · no website</span></div><span class="tag hot">Hot</span></div>
+        <div class="mini"><div class="ring warm" style="--v:64"><b>64</b></div><div><b>Atlas Analytics</b><span>Tier 1 · Waltham · Series A</span></div><span class="tag warm">Warm</span></div>
+        <div class="mini"><div class="ring warm" style="--v:55"><b>55</b></div><div><b>Back Bay Dental</b><span>Tier 2 · Back Bay · few reviews</span></div><span class="tag warm">Warm</span></div>
+      </div>
     </div>
-    <p id="count" class="count" role="status" aria-live="polite"></p>
-    <p id="state" class="state" role="status" aria-live="polite"></p>
-    <ol id="results" class="results"></ol>
-  </main>
-  <footer class="foot">
-    Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) via the Overpass API ·
-    Built for Signal North Marketing, a fictional agency (ISM 6427C project) · <a href="/resources.html">Resources</a> · <a href="/how-it-works.html">How it works</a>
-  </footer>
-  <script type="module" src="/app.js"></script>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker">Who we find</div>
+      <h2>Three tiers. One clear order.</h2>
+      <p class="intro">Built for Signal North Marketing, a fictional Boston B2B agency. Scoutly always starts where the money moves fastest.</p>
+      <div class="tiers">
+        <article class="card tier"><div class="num">01</div><h3>Tech &amp; startups</h3><p>Funded startups and tech companies in Cambridge, Boston and along Route 128. They hire fast and need pipeline now.</p></article>
+        <article class="card tier t2"><div class="num">02</div><h3>Local businesses</h3><p>Cafés, studios, clinics and shops around the tech hubs that serve tech workers but are barely visible online.</p></article>
+        <article class="card tier t3"><div class="num">03</div><h3>Corporate offices</h3><p>Larger companies that outsource tech marketing and buy through pilots and approved vendor lists.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>From map to meeting in four steps</h2>
+      <p class="intro">No spreadsheets, no guessing. Every number on screen comes with a reason you can check.</p>
+      <div class="steps">
+        <div class="card step"><h3>Pick an area</h3><p>Choose a neighborhood like Kendall Square or the Seaport, and a client tier.</p></div>
+        <div class="card step"><h3>Pull real data</h3><p>Scoutly asks OpenStreetMap for matching businesses in seconds. No API key, no cost.</p></div>
+        <div class="card step"><h3>Score 0–100</h3><p>Tier priority, signs they need help (no website, no social) and how reachable they are.</p></div>
+        <div class="card step"><h3>Reach out</h3><p>The owner saves leads to a pipeline and drafts a first message with the AI outreach agent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap split">
+      <div style="position:relative">
+        <div class="kicker">Built by AI</div>
+        <h2>A 16-agent software team built this app</h2>
+        <p class="intro">Product, architecture, design, security, testing and accessibility, each handled by its own AI agent in Claude Code, coordinated by an orchestrator and reviewed by a red team.</p>
+        <a class="btn hot" href="/how-it-works.html">Meet the team →</a>
+      </div>
+      <div class="agents">
+        <div class="agent"><b>Moses</b><span>Orchestrator</span></div><div class="agent"><b>Bezalel</b><span>Meta agent</span></div>
+        <div class="agent"><b>Rebecca</b><span>Product manager</span></div><div class="agent"><b>Nehemiah</b><span>Architect</span></div>
+        <div class="agent"><b>Jacob</b><span>OpenStreetMap</span></div><div class="agent"><b>Yael</b><span>Security</span></div>
+        <div class="agent"><b>Michal</b><span>UI design</span></div><div class="agent"><b>Rachel</b><span>Lead scoring</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="final">
+        <h2>Your next client is already on the map.</h2>
+        <p>Sign in with Google or email and start browsing leads in under a minute.</p>
+        <a class="btn" href="/app.html">Open Scoutly →</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { shell } from "/shell.js";
+  shell({ active: "/", chat: true });
+</script>
 </body>
 </html>

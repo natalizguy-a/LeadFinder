@@ -115,10 +115,32 @@ await t("Approve: creates branch and commits to agent-changes", async () => {
   assert.equal(sent.sha, "old");
   assert.equal(Buffer.from(sent.content, "base64").toString(), "<h1>hi</h1>");
 });
-await t("Outreach: signed-in user (any role) can draft", async () => {
+await t("Outreach: regular user is blocked (admin only)", async () => {
   role = "user";
   const res = await outreach(req("/api/outreach", { lead: { name: "Kendall Dental", tier: 2, score: 70, reasons: [] } }, "good"));
+  assert.equal(res.status, 403);
+  role = "super_admin";
+});
+await t("Outreach: super admin can draft", async () => {
+  const res = await outreach(req("/api/outreach", { lead: { name: "Kendall Dental", tier: 2, score: 70, reasons: [] } }, "good"));
   assert.equal(res.status, 200);
+});
+const assistant = (await import("../netlify/functions/assistant.mjs")).default;
+await t("Assistant: visitors cannot use the AI", async () => {
+  assert.equal((await assistant(req("/api/assistant", { messages: msgs }), { ip: "1.1.1.1" })).status, 401);
+  role = "user";
+  assert.equal((await assistant(req("/api/assistant", { messages: msgs }, "good"), { ip: "1.1.1.1" })).status, 403);
+  role = "super_admin";
+});
+await t("Assistant: owner gets an AI answer", async () => {
+  const res = await assistant(req("/api/assistant", { messages: msgs }, "good"), { ip: "1.1.1.1" });
+  const lines = (await res.text()).trim().split("\n").map((l) => JSON.parse(l)).filter((e) => e.type !== "start");
+  assert.equal(lines.at(-1).type, "done");
+});
+await t("Assistant: rate limited per visitor", async () => {
+  let last;
+  for (let i = 0; i < 16; i++) last = await assistant(req("/api/assistant", { messages: msgs }, "good"), { ip: "2.2.2.2" });
+  assert.equal(last.status, 429);
 });
 
 console.log(`\nAll ${passed} tests passed`);
