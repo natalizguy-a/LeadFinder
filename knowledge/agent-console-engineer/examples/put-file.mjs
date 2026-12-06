@@ -1,0 +1,1 @@
+await fetch(`https://api.github.com/repos/${o}/${r}/contents/${path}`,{method:'PUT',headers:{authorization:`Bearer ${token}`,accept:'application/vnd.github+json'},body:JSON.stringify({message,content:Buffer.from(text).toString('base64'),sha,branch})});

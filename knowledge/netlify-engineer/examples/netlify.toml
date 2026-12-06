@@ -1,0 +1,5 @@
+[build]
+  command = "node scripts/build-agents.mjs"
+  publish = "public"
+[functions]
+  directory = "netlify/functions"
