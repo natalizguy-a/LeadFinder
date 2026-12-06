@@ -27,7 +27,9 @@ async function overpass(query) {
     try {
       const res = await fetch(url, { method: "POST", body: new URLSearchParams({ data: query }) });
       if (!res.ok) throw new Error(`status ${res.status}`);
-      return (await res.json()).elements || [];
+      const data = JSON.parse(await res.text()); // some instances answer errors as HTML
+      if (!Array.isArray(data.elements)) throw new Error("bad response");
+      return data.elements;
     } catch (e) { lastErr = e; }
   }
   throw lastErr;
