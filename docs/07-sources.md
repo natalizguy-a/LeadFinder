@@ -1,0 +1,22 @@
+# 07 — Sources (retrieved December 2026)
+
+- OSM Wiki — Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
+- OSM Wiki — Key:office: https://wiki.openstreetmap.org/wiki/Key:office
+- OpenStreetMap copyright and license: https://www.openstreetmap.org/copyright
+- Vibe Coding API Directory: https://mcp-api.netlify.app/
+- MDN — Progressive web apps: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps
+- MDN — Making PWAs installable: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
+- web.dev — Install criteria: https://web.dev/articles/install-criteria
+- Netlify — Functions: https://docs.netlify.com/functions/overview/
+- Netlify — How credits work: https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/
+- Netlify — Environment variables: https://docs.netlify.com/environment-variables/overview/
+- Claude API — Messages: https://docs.claude.com/en/api/messages
+- Gemini API: https://ai.google.dev/gemini-api/docs
+- GitHub REST — Repository contents: https://docs.github.com/en/rest/repos/contents
+- GitHub — Fine-grained personal access tokens: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+- Supabase Auth: https://supabase.com/docs/guides/auth
+- Supabase — Login with Google: https://supabase.com/docs/guides/auth/social-login/auth-google
+- Supabase — Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security
+- Supabase — API keys: https://supabase.com/docs/guides/api/api-keys
+- W3C — WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- Claude Code subagents: https://code.claude.com/docs/en/sub-agents · skills: https://code.claude.com/docs/en/skills
