@@ -1,0 +1,4 @@
+node_modules
+.netlify
+netlify/lib/generated
+public/agents.json

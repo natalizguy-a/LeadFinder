@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline · LeadFinder</title><meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="30" height="30"> LeadFinder</a>
+<nav><a href="/">Find leads</a><a href="/pipeline.html" aria-current="page">Pipeline</a><a href="/how-it-works.html">How it works</a><a href="/agents.html">Agents</a></nav></header>
+<main class="wrap">
+  <h1>Your pipeline</h1>
+  <div id="auth" class="card"></div>
+  <div id="pipe" class="card" style="margin-top:14px;padding:8px 14px"></div>
+</main>
+<script type="module">
+import { mountAuth, supabase, currentUser } from "/auth.js";
+const STAGES = ["new","contacted","meeting","proposal","won","lost"];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load() {
+  const box = document.getElementById("pipe");
+  if (!(await currentUser())) { box.innerHTML = `<p>Sign in to see the leads you saved.</p>`; return; }
+  const { data, error } = await supabase.from("leads").select("*").order("score", { ascending: false });
+  if (error) { box.textContent = error.message; return; }
+  if (!data.length) { box.innerHTML = `<p>No saved leads yet. <a href="/">Find leads</a> and tap “Save lead”.</p>`; return; }
+  const counts = STAGES.map((s) => `${s}: ${data.filter((d) => d.status === s).length}`).join(" · ");
+  box.innerHTML = `<p class="count" role="status">${data.length} leads · ${counts}</p>
+  <table class="pipe"><thead><tr><th>Score</th><th>Name</th><th>Tier</th><th>Stage</th><th></th></tr></thead><tbody>
+  ${data.map((d) => `<tr><td>${d.score ?? ""}</td><td>${esc(d.name)}<br><small>${esc(d.phone || d.website || "")}</small></td><td>${d.tier}</td>
+  <td><label class="sr">Stage<select data-id="${d.id}">${STAGES.map((s) => `<option ${s === d.status ? "selected" : ""}>${s}</option>`).join("")}</select></label></td>
+  <td><button class="ghost" data-del="${d.id}">Remove</button></td></tr>`).join("")}</tbody></table>`;
+  box.querySelectorAll("select").forEach((s) => s.onchange = async () => { await supabase.from("leads").update({ status: s.value }).eq("id", s.dataset.id); load(); });
+  box.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => { await supabase.from("leads").delete().eq("id", b.dataset.del); load(); });
+}
+mountAuth(document.getElementById("auth"), load);
+load();
+</script>
+</body></html>

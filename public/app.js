@@ -1,0 +1,136 @@
+import { AREAS, TIERS, buildQuery, rank } from "./leads.js";
+import { OVERPASS_ENDPOINTS } from "./config.js";
+
+const $ = (s) => document.querySelector(s);
+const areaSel = $("#area"), tierSel = $("#tier"), list = $("#results"), count = $("#count"), state = $("#state");
+let current = [];
+
+for (const [k, a] of Object.entries(AREAS)) areaSel.add(new Option(a.label, k));
+for (const [k, t] of Object.entries(TIERS)) tierSel.add(new Option(t.label, k));
+const params = new URLSearchParams(location.search);
+areaSel.value = params.get("area") || "kendall";
+tierSel.value = params.get("tier") || "1";
+
+const CACHE_MS = 24 * 3600 * 1000;
+const cacheKey = (a, t) => `lf:${a}:${t}`;
+function readCache(a, t, allowStale = false) {
+  try {
+    const c = JSON.parse(localStorage.getItem(cacheKey(a, t)) || "null");
+    if (c && (allowStale || Date.now() - c.at < CACHE_MS)) return c;
+  } catch { /* ignore */ }
+  return null;
+}
+
+async function overpass(query) {
+  let lastErr;
+  for (const url of OVERPASS_ENDPOINTS) {
+    try {
+      const res = await fetch(url, { method: "POST", body: new URLSearchParams({ data: query }) });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      return (await res.json()).elements || [];
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function render(leads, note = "") {
+  current = leads;
+  const filter = $("#filter").value.trim().toLowerCase();
+  const heat = $("#heat").value;
+  const shown = leads.filter((l) => (!filter || l.name.toLowerCase().includes(filter) || l.category.includes(filter)) && (!heat || l.heat === heat));
+  count.textContent = `${shown.length} leads${note ? " · " + note : ""}`;
+  if (!shown.length) {
+    list.innerHTML = `<li class="empty">No leads match. Try another area, tier or filter.</li>`;
+    return;
+  }
+  list.innerHTML = shown.map((l, i) => `
+    <li class="lead">
+      <div class="score ${l.heat.toLowerCase()}" aria-label="Lead score ${l.score}, ${l.heat}"><b>${l.score}</b><span>${l.heat}</span></div>
+      <div class="info">
+        <h3>${esc(l.name)}</h3>
+        <p class="meta">${esc(l.category)} · ${esc(AREAS[l.area].label)}${l.address ? " · " + esc(l.address) : ""}</p>
+        <p class="links">
+          ${l.website ? `<a href="${esc(l.website)}" target="_blank" rel="noopener">Website</a>` : `<span class="gap">No website</span>`}
+          ${l.phone ? `<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a>` : ""}
+          ${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : ""}
+          ${l.lat ? `<a href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=18/${l.lat}/${l.lon}" target="_blank" rel="noopener">Map</a>` : ""}
+        </p>
+        <details><summary>Why this score</summary><ul>${l.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></details>
+        <div class="actions">
+          <button type="button" data-draft="${i}">Draft first message</button>
+          <button type="button" class="ghost" data-save="${i}">Save lead</button>
+        </div>
+        <div class="draft" id="draft-${i}" aria-live="polite"></div>
+      </div>
+    </li>`).join("");
+  list.querySelectorAll("[data-draft]").forEach((b) => (b.onclick = () => draft(shown[+b.dataset.draft], +b.dataset.draft)));
+  list.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => save(shown[+b.dataset.save], b)));
+}
+
+async function search() {
+  const a = areaSel.value, t = tierSel.value;
+  history.replaceState(null, "", `?area=${a}&tier=${t}`);
+  const cached = readCache(a, t);
+  if (cached) { render(cached.leads, "cached today"); return; }
+  state.textContent = "Searching OpenStreetMap…";
+  list.innerHTML = "";
+  $("#go").disabled = true;
+  try {
+    const leads = rank(await overpass(buildQuery(a, t)), t, a);
+    try { localStorage.setItem(cacheKey(a, t), JSON.stringify({ at: Date.now(), leads })); } catch { /* full */ }
+    state.textContent = "";
+    render(leads);
+  } catch (e) {
+    const stale = readCache(a, t, true);
+    state.textContent = navigator.onLine
+      ? "The map service is busy. Try again in a minute."
+      : "You're offline.";
+    if (stale) render(stale.leads, "showing your last results");
+  } finally { $("#go").disabled = false; }
+}
+
+async function authHeader() {
+  const { accessToken } = await import("./auth.js");
+  const t = await accessToken();
+  return t ? { authorization: `Bearer ${t}` } : null;
+}
+
+async function draft(lead, i) {
+  const box = document.getElementById(`draft-${i}`);
+  const h = await authHeader();
+  if (!h) { box.innerHTML = `<p>Sign in on the <a href="/agents.html">Account</a> page to draft messages with Rachel, our outreach agent.</p>`; return; }
+  box.textContent = "Rachel is writing…";
+  const res = await fetch("/api/outreach", { method: "POST", headers: { "content-type": "application/json", ...h }, body: JSON.stringify({ lead }) });
+  if (!res.ok) { box.textContent = (await res.json().catch(() => ({}))).error || "Could not draft right now."; return; }
+  let text = "";
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let k; while ((k = buf.indexOf("\n")) >= 0) {
+      const ev = JSON.parse(buf.slice(0, k)); buf = buf.slice(k + 1);
+      if (ev.type === "text") { text += ev.text; box.innerHTML = `<pre></pre>`; box.firstChild.textContent = text; }
+      if (ev.type === "error") box.textContent = ev.message;
+    }
+  }
+}
+
+async function save(lead, btn) {
+  const { supabase, currentUser } = await import("./auth.js");
+  if (!(await currentUser())) { btn.textContent = "Sign in to save"; return; }
+  const { error } = await supabase.from("leads").upsert({
+    osm_id: lead.id, name: lead.name, tier: lead.tier, area: lead.area, score: lead.score,
+    website: lead.website || null, phone: lead.phone || null, email: lead.email || null, address: lead.address || null,
+  }, { onConflict: "owner,osm_id" });
+  btn.textContent = error ? "Could not save" : "Saved ✓";
+}
+
+$("#search").onsubmit = (e) => { e.preventDefault(); search(); };
+$("#filter").oninput = () => render(current);
+$("#heat").onchange = () => render(current);
+search();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

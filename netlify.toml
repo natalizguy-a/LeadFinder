@@ -1,0 +1,34 @@
+# LeadFinder on Netlify: static PWA in public/ + Netlify Functions.
+# Environment variables (Netlify → Project configuration → Environment variables):
+#   GEMINI_API_KEY (free) or ANTHROPIC_API_KEY   — AI for the Agents page and outreach drafts
+#   GITHUB_TOKEN   — fine-grained token, this repo only, Contents read/write (Approve button)
+#   AGENT_BRANCH   — optional; default "agent-changes" (free branch deploy). Set to "main" to change the live site.
+
+[build]
+  command = "node scripts/build-agents.mjs"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=()"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
