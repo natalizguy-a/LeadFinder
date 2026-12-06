@@ -42,7 +42,7 @@ export async function shell({ active = "/", requireAuth = false, ownerOnly = fal
   foot.className = "foot";
   foot.innerHTML = `<div class="wrap"><div><b style="color:#fff;font-family:var(--display);font-size:18px">Scoutly</b><br>Find your next marketing clients in Greater Boston.</div>
     <div>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)<br>
-    Signal North Marketing is a fictional agency · FAU ISM 6427C project · <a href="/resources.html">Resources</a></div></div>`;
+    Signal North Marketing is a fictional agency · FAU ISM 6427C project · <a href="/resources.html">Resources</a> · <a href="/privacy.html">Privacy</a></div></div>`;
   document.body.append(foot);
 
   if (!session.isOwner) lockCopying();
