@@ -92,7 +92,7 @@ const FAQ = [
   [/sign|login|log in|account|google|password/i, "Sign in with Google or with email and password. Signed-in viewers can search and read leads. Only the owner can save, export, draft messages or change anything."],
   [/price|cost|pay|free/i, "Scoutly is a course project and free to try. It runs on free services: OpenStreetMap, Supabase and Netlify."],
   [/phone|mobile|install|app|iphone|android/i, "Yes, it works on phones. On iPhone open it in Safari, tap Share, then Add to Home Screen. On Android open it in Chrome and tap Install app."],
-  [/agent|ai|claude|built|team/i, "Scoutly was designed and built by a team of 16 AI agents in Claude Code, from product and architecture to security and testing. The owner can keep working with them on the Agents page."],
+  [/agent|ai|claude|built|team/i, "Scoutly was designed and built by a team of 27 AI agents in Claude Code, from product and architecture to security and testing. The owner can keep working with them on the Agents page."],
   [/what is|scoutly|about|how does|מה/i, "Scoutly finds businesses in Greater Boston that are likely to need marketing help, ranks them with a score from 0 to 100, and explains why. It was built for Signal North Marketing, a fictional agency."],
   [/copy|download|export|save/i, "Viewers can read the information but cannot copy, download, print or export it. Only the owner can save and export leads."],
 ];

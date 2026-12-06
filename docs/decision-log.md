@@ -18,3 +18,6 @@ Approved by the owner. Only the super admin can save leads, export CSV, draft ou
 
 ## D10 — Landing page, business plan and chatbot in docs/ (Dec 6, 2026)
 Following the Dec 2 class: the VibeBusinessPlanning context is saved in `docs/business-plan.md` and the landing page in `docs/landing-page.html` (lowercase docs). The "Ask Scout" chatbot answers visitors from a built-in help guide; only the owner's questions go to the AI, so nobody else uses the AI credit. Keys stay in Netlify environment variables.
+
+## D11 — Grow the software team to 27 agents (Dec 6, 2026)
+Approved by the owner. 11 agents joined for version 2 (search, front end, functions, data quality, performance, DevOps, privacy, brand, content, docs, release): Joshua, Caleb, Naomi, Leah, Gideon, Boaz, Abigail, Miriam, Hannah, Ezra and Deborah. The original 16 built version 1.

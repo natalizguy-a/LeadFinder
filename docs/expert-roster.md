@@ -1,4 +1,4 @@
-# LeadFinder software team (16 agents)
+# LeadFinder software team (27 agents)
 
 | Agent | Role | Name | Job | Own skills |
 |---|---|---|---|---|
@@ -18,6 +18,17 @@
 | `netlify-engineer` | **Netlify Engineer** | Noah | Netlify expert: netlify.toml, functions, environment variables, headers, branch deploys and credit-aware deploys. | `deploy-checklist` |
 | `lead-scoring-analyst` | **Lead Scoring & Outreach Analyst** | Rachel | Domain expert: lead score rules for the agency's three tiers and first-outreach message templates (CAN-SPAM aware). | `lead-scoring` |
 | `red-team-reviewer` | **Red Team Reviewer** | Jeremiah | Red team: stress-tests designs, scoring logic and the Approve flow before release. | `peer-review` |
+| `frontend-developer` | **Front-end Developer** | Joshua | Front-end developer: builds the search page, results cards, filters, sorting and the shared page shell in public/. | `design-tokens`, `states-and-microcopy` |
+| `backend-functions-developer` | **Back-end Functions Developer** | Caleb | Back-end developer: builds and maintains the Netlify Functions (outreach, assistant, agents, propose, approve). | `secure-by-design`, `test-planning` |
+| `search-relevance-engineer` | **Search & Relevance Engineer** | Naomi | Search and relevance engineer: owns how searches are built, filtered, de-duplicated, sorted and ranked. | `overpass-querying`, `lead-scoring` |
+| `data-quality-engineer` | **Data Quality Engineer** | Leah | Data quality engineer: checks OpenStreetMap fields (names, websites, phones, addresses) and cleans them before they are shown or scored. | `overpass-querying`, `test-planning` |
+| `performance-engineer` | **Performance Engineer** | Gideon | Performance engineer: page speed, caching (24-hour search cache, service worker) and fast first answers from the AI. | `pwa-install-checklist`, `test-planning` |
+| `devops-ci-engineer` | **DevOps & CI Engineer** | Boaz | DevOps engineer: build script, tests on every change, branch deploys and environment variables on Netlify. | `deploy-checklist`, `github-commits` |
+| `privacy-compliance-officer` | **Privacy & Compliance Officer** | Abigail | Privacy and compliance officer: OpenStreetMap licence and attribution, CAN-SPAM for outreach drafts, who can see or export data. | `secure-by-design`, `peer-review` |
+| `brand-designer` | **Brand Designer** | Miriam | Brand designer: the Scoutly name, logo, colour gradients, typography and the landing page visuals. | `design-tokens` |
+| `content-designer` | **Content Designer & Copywriter** | Hannah | Content designer: landing page copy, microcopy, help chatbot answers and the How it works page. | `states-and-microcopy` |
+| `technical-writer` | **Technical Writer** | Ezra | Technical writer: README, deploy steps, docs/ files and the decision log. | `source-citation` |
+| `release-manager` | **Release Manager** | Deborah | Release manager: release checklist, go/no-go after QA, security and accessibility reviews, and release notes. | `deploy-checklist`, `peer-review` |
 
 ## Shared skills
 
@@ -28,17 +39,17 @@
 | `handoff-protocol` | Hand work to other experts through the orchestrator. | all agents |
 | `expert-routing` | Pick experts for a task. | `orchestrator` |
 | `wave-planning` | Plan work in waves. | `orchestrator` |
-| `peer-review` | Review another expert's work. | `orchestrator`, `security-engineer`, `qa-engineer`, `accessibility-tester`, `red-team-reviewer` |
+| `peer-review` | Review another expert's work. | `orchestrator`, `security-engineer`, `qa-engineer`, `accessibility-tester`, `red-team-reviewer`, `privacy-compliance-officer`, `release-manager` |
 | `agent-authoring` | Create or fix agents and skills. | `agent-builder` |
 | `requirements-writing` | Write user stories. | `product-manager` |
 | `architecture-review` | Review architecture. | `software-architect` |
-| `secure-by-design` | Apply security rules. | `software-architect`, `security-engineer`, `agent-console-engineer` |
-| `overpass-querying` | Query OpenStreetMap via Overpass. | `osm-integration-engineer` |
-| `lead-scoring` | Score leads 0–100 with reasons. | `osm-integration-engineer`, `lead-scoring-analyst` |
-| `pwa-install-checklist` | Make the app installable. | `pwa-mobile-engineer` |
-| `github-commits` | Commit files via GitHub API. | `agent-console-engineer` |
+| `secure-by-design` | Apply security rules. | `software-architect`, `security-engineer`, `agent-console-engineer`, `backend-functions-developer`, `privacy-compliance-officer` |
+| `overpass-querying` | Query OpenStreetMap via Overpass. | `osm-integration-engineer`, `search-relevance-engineer`, `data-quality-engineer` |
+| `lead-scoring` | Score leads 0–100 with reasons. | `osm-integration-engineer`, `lead-scoring-analyst`, `search-relevance-engineer` |
+| `pwa-install-checklist` | Make the app installable. | `pwa-mobile-engineer`, `performance-engineer` |
+| `github-commits` | Commit files via GitHub API. | `agent-console-engineer`, `devops-ci-engineer` |
 | `supabase-auth` | Implement Supabase login and roles. | `supabase-auth-engineer` |
-| `design-tokens` | Define design tokens. | `ui-designer-apple-liquid-glass` |
-| `states-and-microcopy` | Design states and microcopy. | `ux-designer-apple-hig` |
-| `test-planning` | Plan and write tests. | `qa-engineer` |
-| `deploy-checklist` | Deploy safely on Netlify. | `netlify-engineer` |
+| `design-tokens` | Define design tokens. | `ui-designer-apple-liquid-glass`, `frontend-developer`, `brand-designer` |
+| `states-and-microcopy` | Design states and microcopy. | `ux-designer-apple-hig`, `frontend-developer`, `content-designer` |
+| `test-planning` | Plan and write tests. | `qa-engineer`, `backend-functions-developer`, `data-quality-engineer`, `performance-engineer` |
+| `deploy-checklist` | Deploy safely on Netlify. | `netlify-engineer`, `devops-ci-engineer`, `release-manager` |

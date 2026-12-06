@@ -9,7 +9,7 @@ Client priority: **Tier 1 tech & startups → Tier 2 local businesses → Tier 3
 | Piece | Where |
 |---|---|
 | Research (from official docs) | [`docs/`](docs/README.md) |
-| Software team: 16 agents | [`.claude/agents/`](.claude/agents) · roster [`docs/expert-roster.md`](docs/expert-roster.md) |
+| Software team: 27 agents | [`.claude/agents/`](.claude/agents) · roster [`docs/expert-roster.md`](docs/expert-roster.md) |
 | Shared skills | [`.claude/skills/`](.claude/skills) |
 | Knowledge folders (docs + examples) | [`knowledge/`](knowledge) |
 | Brains and personalities | [`docs/agent-brains.md`](docs/agent-brains.md) |
@@ -23,7 +23,7 @@ Client priority: **Tier 1 tech & startups → Tier 2 local businesses → Tier 3
 - **Lead Score 0–100** with reasons · Hot / Warm / Cold (text, not color only).
 - **Draft first message** (signed-in users) by Rachel, the outreach agent.
 - **Pipeline:** save leads, move them from New → Won (Supabase, private per user).
-- **Agents page:** the super admin chats with any of the 16 agents, asks one to **propose a change**, reviews the **diff**, and clicks **Approve** → the change is committed to GitHub and Netlify builds it.
+- **Agents page:** the super admin chats with any of the 27 agents, asks one to **propose a change**, reviews the **diff**, and clicks **Approve** → the change is committed to GitHub and Netlify builds it.
 - **Install on your phone:** iPhone Safari → Share → Add to Home Screen; Android Chrome → Install app.
 
 ## Deploy (Netlify)

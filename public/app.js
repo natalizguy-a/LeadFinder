@@ -44,7 +44,12 @@ function render(leads, note = "") {
   current = leads;
   const filter = $("#filter").value.trim().toLowerCase();
   const heat = $("#heat").value;
-  const shown = leads.filter((l) => (!filter || l.name.toLowerCase().includes(filter) || l.category.includes(filter)) && (!heat || l.heat === heat));
+  // v2 search (Naomi, Leah): drop duplicates, then sort the way the user asked.
+  const seen = new Set();
+  const unique = leads.filter((l) => { const k = (l.name + "|" + (l.address || "")).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  const reach = (l) => (l.phone ? 1 : 0) + (l.email ? 1 : 0) + (l.website ? 1 : 0);
+  const sorter = { score: (a, b) => b.score - a.score || a.name.localeCompare(b.name), name: (a, b) => a.name.localeCompare(b.name), contact: (a, b) => reach(b) - reach(a) || b.score - a.score }[$("#sort").value];
+  const shown = [...unique].sort(sorter).filter((l) => (!filter || l.name.toLowerCase().includes(filter) || l.category.includes(filter)) && (!heat || l.heat === heat));
   count.textContent = `${shown.length} leads${note ? " · " + note : ""}`;
   $("#export").hidden = !owner || !shown.length;
   if (!shown.length) {
@@ -150,5 +155,6 @@ $("#mode").innerHTML = owner ? `<span class="pill" style="background:#fdf2f8;col
 $("#search").onsubmit = (e) => { e.preventDefault(); search(); };
 $("#filter").oninput = () => render(current);
 $("#heat").onchange = () => render(current);
+$("#sort").onchange = () => render(current);
 search();
 

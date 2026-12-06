@@ -25,7 +25,7 @@ This file holds the context from the VibeBusinessPlanning process (https://githu
 3. AI first-message draft by Rachel, the outreach agent (owner only).
 4. Pipeline from New to Won, stored in Supabase (owner only).
 5. Sign in with Google or email and password. One owner (super admin); everyone else is a view-only viewer who cannot copy, download or print.
-6. Agent Console: the owner talks to the 16 AI agents that built the app and approves the changes they propose.
+6. Agent Console: the owner talks to the 27 AI agents that built the app and approves the changes they propose.
 7. Installable app (PWA) for phone and desktop; "Ask Scout" help chatbot.
 
 **Part 2, version 2 ideas.** Saved searches with weekly alerts, a map view, enrichment from company websites, LinkedIn-friendly outreach templates, a team mode with several sales seats.
@@ -65,7 +65,7 @@ This file holds the context from the VibeBusinessPlanning process (https://githu
 
 **Part 1, landing page spec** (built as `public/index.html`, saved as `docs/landing-page.html`).
 1. Hero: "Stop hunting. Start closing." with a live product preview of scored leads and a hot gradient call to action.
-2. Proof strip: 7 neighborhoods, 3 tiers, 0 to 100 score, 16 AI agents.
+2. Proof strip: 7 neighborhoods, 3 tiers, 0 to 100 score, 27 AI agents.
 3. Three tiers explained in order.
 4. How it works in four steps.
 5. Built by AI: the agent team.
