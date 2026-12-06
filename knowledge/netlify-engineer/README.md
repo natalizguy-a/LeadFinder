@@ -1,6 +1,6 @@
-# Knowledge: Nell (netlify-engineer)
+# Knowledge: Noah (netlify-engineer)
 
 - `docs/` — notes from official documentation, each with its source link.
 - `examples/` — small worked examples that show what good looks like.
 
-Add your own files here and push; Nell reads them before answering.
+Add your own files here and push; Noah reads them before answering.

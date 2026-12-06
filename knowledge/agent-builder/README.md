@@ -1,6 +1,6 @@
-# Knowledge: Theo (agent-builder)
+# Knowledge: Bezalel (agent-builder)
 
 - `docs/` — notes from official documentation, each with its source link.
 - `examples/` — small worked examples that show what good looks like.
 
-Add your own files here and push; Theo reads them before answering.
+Add your own files here and push; Bezalel reads them before answering.
